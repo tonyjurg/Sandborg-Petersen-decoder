@@ -1,0 +1,105 @@
+{
+  "pos": {
+    "N-PRI": "Proper Noun Indeclinable",
+    "N-LI": "Letter Indeclinable",
+    "N-OI": "Noun Other Type Indeclinable",
+    "N-": "Noun",
+    "A-NUI": "Numeral Indeclinable",
+    "A-": "Adjective",
+    "T-": "Article",
+    "V-": "Verb",
+    "P-": "Personal Pronoun",
+    "R-": "Relative Pronoun",
+    "C-": "Reciprocal Pronoun",
+    "D-": "Demonstrative Pronoun",
+    "K-": "Correlative Pronoun",
+    "I-": "Interrogative Pronoun",
+    "X-": "Indefinite Pronoun",
+    "Q-": "Correlative/Interrogative Pronoun",
+    "F-": "Reflexive Pronoun",
+    "S-": "Possessive Pronoun",
+    "ADV": "Adverb",
+    "CONJ": "Conjunction",
+    "COND": "Conditional",
+    "PRT": "Particle",
+    "PREP": "Preposition",
+    "INJ": "Interjection",
+    "ARAM": "Aramaic",
+    "HEB": "Hebrew",
+    "PUNCT": "Punctuation"
+  },
+  "case": {
+    "V": "Vocative",
+    "N": "Nominative",
+    "G": "Genitive",
+    "D": "Dative",
+    "A": "Accusative"
+  },
+  "number": {
+    "S": "Singular",
+    "P": "Plural",
+    "D": "Dual"
+  },
+  "gender": {
+    "M": "Masculine",
+    "F": "Feminine",
+    "N": "Neuter"
+  },
+  "tense": {
+    "P": "Present",
+    "I": "Imperfect",
+    "F": "Future",
+    "2F": "Second Future",
+    "A": "Aorist",
+    "2A": "Second Aorist",
+    "R": "Perfect",
+    "2R": "Second Perfect",
+    "L": "Pluperfect",
+    "2L": "Second Pluperfect",
+    "X": "No Tense Stated"
+  },
+  "voice": {
+    "A": "Active",
+    "M": "Middle",
+    "P": "Passive",
+    "E": "Middle or Passive",
+    "D": "Middle Deponent",
+    "O": "Passive Deponent",
+    "N": "Middle or Passive Deponent",
+    "Q": "Impersonal Active",
+    "X": "No Voice"
+  },
+  "mood": {
+    "I": "Indicative",
+    "S": "Subjunctive",
+    "O": "Optative",
+    "M": "Imperative",
+    "N": "Infinitive",
+    "P": "Participle",
+    "R": "Imperative Participle"
+  },
+  "person": {
+    "1": "First Person",
+    "2": "Second Person",
+    "3": "Third Person"
+  },
+  "verb_extra": {
+    "-M": "Middle significance",
+    "-C": "Contracted form",
+    "-T": "Transitive",
+    "-A": "Aeolic",
+    "-ATT": "Attic",
+    "-AP": "Apocopated form",
+    "-IRR": "Irregular or impure form"
+  },
+  "suffix": {
+    "-K": "Crasis",
+    "-N": "Negative",
+    "-S": "Superlative",
+    "-C": "Comparative",
+    "-ABB": "Abbreviated",
+    "-I": "Interrogative",
+    "-ATT": "Attic",
+    "-P": "Particle Attached"
+  }
+}

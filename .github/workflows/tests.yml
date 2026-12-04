@@ -27,6 +27,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install package
         run: python -m pip install .
+      - name: Check JS/Python map parity against shared JSON
+        run: python scripts/sync_morph_maps.py --check
       - run: python -B -m unittest discover -s testing -p "test_*.py"
       - name: Exercise command-line entry point
         run: sp-morph-decode V-PAI-3S --mode strict
@@ -51,6 +53,18 @@ jobs:
         run: python -m build
       - name: Validate distribution metadata
         run: python -m twine check dist/*
+      - name: Confirm morph maps are packaged
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          wheels = list(Path("dist").glob("*.whl"))
+          assert wheels, "no wheel built"
+          with zipfile.ZipFile(wheels[0]) as zf:
+              names = zf.namelist()
+          assert any(n.endswith("sp_morph_decoder/data/morph_maps.json") for n in names), names
+          print("morph_maps.json present in wheel")
+          PY
 
   browser:
     name: Browser behavior tests

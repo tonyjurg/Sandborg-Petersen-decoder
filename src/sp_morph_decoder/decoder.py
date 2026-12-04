@@ -1,7 +1,12 @@
 """Decode Sandborg-Petersen morphology tags."""
 
+from __future__ import annotations
+
+import json
 import re
-from typing import Dict, List, Literal, Tuple, Union
+from importlib import resources
+from pathlib import Path
+from typing import Dict, List, Literal, Union
 
 
 DecodeMode = Literal["permissive", "strict"]
@@ -9,106 +14,32 @@ DecodeValue = Union[str, List[str]]
 DecodeResult = Dict[str, DecodeValue]
 
 
-POS_MAP = {
-    "N-PRI": "Proper Noun Indeclinable",
-    "N-LI": "Letter Indeclinable",
-    "N-OI": "Noun Other Type Indeclinable",
-    "N-": "Noun",
-    "A-NUI": "Numeral Indeclinable",
-    "A-": "Adjective",
-    "T-": "Article",
-    "V-": "Verb",
-    "P-": "Personal Pronoun",
-    "R-": "Relative Pronoun",
-    "C-": "Reciprocal Pronoun",
-    "D-": "Demonstrative Pronoun",
-    "K-": "Correlative Pronoun",
-    "I-": "Interrogative Pronoun",
-    "X-": "Indefinite Pronoun",
-    "Q-": "Correlative/Interrogative Pronoun",
-    "F-": "Reflexive Pronoun",
-    "S-": "Possessive Pronoun",
-    "ADV": "Adverb",
-    "CONJ": "Conjunction",
-    "COND": "Conditional",
-    "PRT": "Particle",
-    "PREP": "Preposition",
-    "INJ": "Interjection",
-    "ARAM": "Aramaic",
-    "HEB": "Hebrew",
-    "PUNCT": "Punctuation",
-}
+def _load_morph_maps() -> dict:
+    """Load shared morphology maps (single source of truth)."""
+    try:
+        data = resources.files("sp_morph_decoder").joinpath("data/morph_maps.json")
+        with data.open(encoding="utf-8") as handle:
+            return json.load(handle)
+    except Exception:
+        # Fallback for source-tree usage before the package is installed
+        fallback = Path(__file__).resolve().parent / "data" / "morph_maps.json"
+        with fallback.open(encoding="utf-8") as handle:
+            return json.load(handle)
 
-CASE_MAP = {
-    "V": "Vocative",
-    "N": "Nominative",
-    "G": "Genitive",
-    "D": "Dative",
-    "A": "Accusative",
-}
 
-NUMBER_MAP = {"S": "Singular", "P": "Plural", "D": "Dual"}
+_MAPS = _load_morph_maps()
+
+POS_MAP: Dict[str, str] = dict(_MAPS["pos"])
+CASE_MAP: Dict[str, str] = dict(_MAPS["case"])
+NUMBER_MAP: Dict[str, str] = dict(_MAPS["number"])
 # Grammatical gender of the decoded word; not personal demographic data.
-GENDER_MAP = {"M": "Masculine", "F": "Feminine", "N": "Neuter"}
-
-TENSE_MAP = {
-    "P": "Present",
-    "I": "Imperfect",
-    "F": "Future",
-    "2F": "Second Future",
-    "A": "Aorist",
-    "2A": "Second Aorist",
-    "R": "Perfect",
-    "2R": "Second Perfect",
-    "L": "Pluperfect",
-    "2L": "Second Pluperfect",
-    "X": "No Tense Stated",
-}
-
-VOICE_MAP = {
-    "A": "Active",
-    "M": "Middle",
-    "P": "Passive",
-    "E": "Middle or Passive",
-    "D": "Middle Deponent",
-    "O": "Passive Deponent",
-    "N": "Middle or Passive Deponent",
-    "Q": "Impersonal Active",
-    "X": "No Voice",
-}
-
-MOOD_MAP = {
-    "I": "Indicative",
-    "S": "Subjunctive",
-    "O": "Optative",
-    "M": "Imperative",
-    "N": "Infinitive",
-    "P": "Participle",
-    "R": "Imperative Participle",
-}
-
-PERSON_MAP = {"1": "First Person", "2": "Second Person", "3": "Third Person"}
-
-VERB_EXTRA_MAP = {
-    "-M": "Middle significance",
-    "-C": "Contracted form",
-    "-T": "Transitive",
-    "-A": "Aeolic",
-    "-ATT": "Attic",
-    "-AP": "Apocopated form",
-    "-IRR": "Irregular or impure form",
-}
-
-SUFFIX_MAP = {
-    "-K": "Crasis",
-    "-N": "Negative",
-    "-S": "Superlative",
-    "-C": "Comparative",
-    "-ABB": "Abbreviated",
-    "-I": "Interrogative",
-    "-ATT": "Attic",
-    "-P": "Particle Attached",
-}
+GENDER_MAP: Dict[str, str] = dict(_MAPS["gender"])
+TENSE_MAP: Dict[str, str] = dict(_MAPS["tense"])
+VOICE_MAP: Dict[str, str] = dict(_MAPS["voice"])
+MOOD_MAP: Dict[str, str] = dict(_MAPS["mood"])
+PERSON_MAP: Dict[str, str] = dict(_MAPS["person"])
+VERB_EXTRA_MAP: Dict[str, str] = dict(_MAPS["verb_extra"])
+SUFFIX_MAP: Dict[str, str] = dict(_MAPS["suffix"])
 
 
 class MorphologyDecodeError(ValueError):
