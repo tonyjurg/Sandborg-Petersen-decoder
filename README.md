@@ -8,13 +8,13 @@
 This lightweight decoder implements the Sandborg-Petersen morphology schema for Koine Greek — especially New Testament and related texts — in a simple, browser-based tool.
 
 You can try it online at [https://tonyjurg.github.io/Sandborg-Petersen-decoder/](https://tonyjurg.github.io/Sandborg-Petersen-decoder/). 
-The online version allows also allows for prefilling the decoder with a specific tag by appending `?tag=<TAG>` (for example, <a href="https://tonyjurg.github.io/Sandborg-Petersen-decoder/?tag=N-NSF" target="_blank">`?tag=N-NSF`</a>).
+The online version also allows for prefilling the decoder with a specific tag by appending `?tag=<TAG>` (for example, <a href="https://tonyjurg.github.io/Sandborg-Petersen-decoder/?tag=N-NSF" target="_blank">`?tag=N-NSF`</a>).
 
 A descriptive document on the Sandborg-Petersen decoder can be found on [academia.edu](https://www.academia.edu/126540053/Decoder_for_the_Sandborg_Petersen_Morphology).
 
 # Decoder formats
 
-Two functionaly equivalent coding implementations are stored on this repository:
+Two functionally equivalent coding implementations are stored on this repository:
 
    - [HTML with javascript based decoder](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/javascript/SP-Morph-decode.html)
    - [Installable Python package](src/sp_morph_decoder) with a
@@ -99,7 +99,7 @@ The first step is to add a script anywhere inside your &lt;HEAD&gt; section, or 
  
  ```
 
-This will put a button on your page similair to the image below:
+This will put a button on your page similar to the image below:
 
 <img src='images/button.jpg'>
 
@@ -164,7 +164,7 @@ Note the use of `target="decoder"` would normally reuse a single named window. H
 
 See the following small [Jupyter Notebook](create_clickable_links.ipynb) to see the code in action.
 
-# Tag validation agains the MACULA GNT dataset
+# Tag validation against the MACULA GNT dataset
 
  - See notebook: [Check SP-Morphs in MACULA XML dataset against documentated tags](testing/SP-Morphs-used-in-MACULA.ipynb).
 
