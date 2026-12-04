@@ -20,6 +20,9 @@ Two functionally equivalent coding implementations are stored on this repository
    - [Installable Python package](src/sp_morph_decoder) with a
      [compatibility script](python/SP-Morph-decode.py)
 
+The single source of truth is the data in [morph_maps.json](src/sp_morph_decoder/data/morph_maps.json). Run Python script [sync_morph_maps.py](scripts/sync_morph_maps.py) after editing maps.
+See also [MAPS.md](MAPS.md)
+
 # Python package
 
 Install release 1.2 from PyPI with:
