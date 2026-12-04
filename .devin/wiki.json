@@ -69,7 +69,7 @@
       "purpose": "Explain the shared design of the dual implementations: common tag format, the set of mapping tables, the “first-match” POS strategy, and the branching logic for different parts of speech. Emphasize that Python and JavaScript are deliberately kept equivalent.",
       "page_notes": [
         {
-          "content": "Make the dual-implementation nature prominent. Note that mapping tables and parsing order are intentionally duplicated so each implementation can stand alone."
+          "content": "Make the dual-implementation nature prominent. Each implementation (Python, JavaScript) is standalone. Note that the mapping tables are using a single source of truth (see MAPS.md) which is enforced with GitHun actions."
         }
       ]
     },
@@ -163,7 +163,7 @@
     },
     {
       "title": "GitHub Actions Workflow",
-      "purpose": "Walk through .github/workflows/tests.yml: triggers, the parallel python and browser jobs, dependency installation, Playwright report artifact upload, and how the workflow enforces cross-implementation consistency.",
+      "purpose": "Walk through .github/workflows/tests.yml: triggers, the parallel python and browser jobs, dependency installation, Playwright report artifact upload, and how the workflow enforces cross-implementation consistency (e.g. the morphological mapping).",
       "parent": "CI/CD & Project Tooling",
       "page_notes": [
         {
