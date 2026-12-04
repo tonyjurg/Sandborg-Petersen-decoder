@@ -186,7 +186,7 @@
                 output["Gender of Possessed"]  = genderMap[input[4]] || "Unknown";
             }
             else if (["P-","R-","C-","D-","K-","I-","X-","Q-","S-"].includes(pos) && input.length >= 3) {
-                if (/^[123]$/.test(input[0])) {
+                if (Object.prototype.hasOwnProperty.call(personMap, input[0])) {
                     output["Person"] = personMap[input[0]] || "Unknown";
                     output["Case"]   = caseMap[input[1]]  || "Unknown";
                     output["Number"] = numberMap[input[2]]|| "Unknown";

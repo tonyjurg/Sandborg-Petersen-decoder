@@ -121,7 +121,17 @@ def update_html(path: Path, maps: dict) -> None:
 
 
 def maps_equal(a: dict, b: dict) -> bool:
-    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+    """Compare maps including the key order inside each section.
+
+    Decoding relies on first-prefix-match ordering (for example ``N-PRI``
+    must precede ``N-``), so two maps with identical entries in a different
+    order are not equivalent. Section order is not compared because
+    ``render_js_maps_block`` emits sections in ``MAP_VAR_NAMES`` order
+    regardless of the JSON order.
+    """
+    if set(a) != set(b):
+        return False
+    return all(list(a[key].items()) == list(b[key].items()) for key in a)
 
 
 def main() -> int:
