@@ -182,7 +182,7 @@ and historical-release information.
 
 # Responsible disclosure / AI-assisted development
 
-AI-assisted tools were initially used in a limited capacity to establish the repository, identify potential defects, suggest improvements to the original code, and assist in developing automated tests. The repository is now actively maintained and further developed with the assistance of OpenAI Codex. AAI-assisted changes are subject to review and testing by the repository maintainer. Scholarly interpretation, methodological choices, design decisions, and final responsibility for the code remain with the human author.
+AI-assisted tools were initially used in a limited capacity to establish the repository, identify potential defects, suggest improvements to the original code, and assist in developing automated tests. The repository is now actively maintained and further developed with the assistance of OpenAI Codex. AI-assisted changes are subject to review and testing by the repository maintainer. Scholarly interpretation, methodological choices, design decisions, and final responsibility for the code remain with the human author.
 
 # Acknowledgements
 
