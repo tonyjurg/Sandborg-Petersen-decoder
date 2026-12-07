@@ -180,11 +180,9 @@ data embedded in the validation notebook remain available under
 MACULA attribution. See [NOTICE.md](NOTICE.md) for the exact scope, attribution,
 and historical-release information.
 
-# Responsible disclosure
+# Responsible disclosure / AI-assisted development
 
-AI-assisted tools have been used in a limited capacity to audit this repository, identify possible defects, suggest improvements to the original code, and help
-develop automated tests. All resulting changes are reviewed and tested by the repository maintainer before inclusion. 
-Scholarly interpretation, design decisions, and final responsibility for the code remain with the human author.
+AI-assisted tools were initially used in a limited capacity to establish the repository, identify potential defects, suggest improvements to the original code, and assist in developing automated tests. The repository is now actively maintained and further developed with the assistance of OpenAI Codex. AAI-assisted changes are subject to review and testing by the repository maintainer. Scholarly interpretation, methodological choices, design decisions, and final responsibility for the code remain with the human author.
 
 # Acknowledgements
 
