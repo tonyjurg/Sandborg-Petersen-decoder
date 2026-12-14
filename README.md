@@ -1,4 +1,4 @@
-[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)  [![Online Tool](https://img.shields.io/badge/online%20tool-%F0%9F%95%B9-blueviolet)](https://tonyjurg.github.io/Sandborg-Petersen-decoder/)  [![PyPI Version](https://img.shields.io/pypi/v/sandborg-petersen-decoder)](https://pypi.org/project/sandborg-petersen-decoder/) [![DOI](https://raw.githubusercontent.com/tonyjurg/Sandborg-Petersen-decoder/main/images/zenodo.14551056.svg)](https://doi.org/10.5281/zenodo.14551056) [![SWH](https://archive.softwareheritage.org/badge/origin/https://doi.org/10.5281/zenodo.14551056/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://doi.org/10.5281/zenodo.14551056) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/tonyjurg/Sandborg-Petersen-decoder)
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)  [![Online Tool](https://img.shields.io/badge/online%20tool-%F0%9F%95%B9-blueviolet)](https://tonyjurg.github.io/Sandborg-Petersen-decoder/)  [![PyPI Version](https://img.shields.io/pypi/v/sandborg-petersen-decoder)](https://pypi.org/project/sandborg-petersen-decoder/) [![DOI](https://raw.githubusercontent.com/tonyjurg/Sandborg-Petersen-decoder/main/images/zenodo.14551056.svg)](https://doi.org/10.5281/zenodo.14551056) [![SWH](https://archive.softwareheritage.org/badge/origin/https://doi.org/10.5281/zenodo.14551056/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://doi.org/10.5281/zenodo.14551056) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/LICENSE) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/tonyjurg/Sandborg-Petersen-decoder)
 
 
 <img src="https://raw.githubusercontent.com/tonyjurg/Sandborg-Petersen-decoder/refs/heads/main/images/logo.png" width=200>
@@ -17,15 +17,15 @@ A descriptive document on the Sandborg-Petersen decoder can be found on [academi
 Two functionally equivalent coding implementations are stored on this repository:
 
    - [HTML with javascript based decoder](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/javascript/SP-Morph-decode.html)
-   - [Installable Python package](src/sp_morph_decoder) with a
-     [compatibility script](python/SP-Morph-decode.py)
+   - [Installable Python package](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/src/sp_morph_decoder) with a
+     [compatibility script](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/python/SP-Morph-decode.py)
 
-The single source of truth is the data in [morph_maps.json](src/sp_morph_decoder/data/morph_maps.json). Run Python script [sync_morph_maps.py](scripts/sync_morph_maps.py) after editing maps.
-See also [MAPS.md](MAPS.md)
+The single source of truth is the data in [morph_maps.json](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/src/sp_morph_decoder/data/morph_maps.json). Run Python script [sync_morph_maps.py](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/scripts/sync_morph_maps.py) after editing maps.
+See also [MAPS.md](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/MAPS.md)
 
 # Python package
 
-Install release 1.2 from PyPI with:
+Install the latest release from PyPI with:
 
 ```shell
 python -m pip install sandborg-petersen-decoder
@@ -104,7 +104,7 @@ The first step is to add a script anywhere inside your &lt;HEAD&gt; section, or 
 
 This will put a button on your page similar to the image below:
 
-<img src='images/button.jpg'>
+<img src='https://raw.githubusercontent.com/tonyjurg/Sandborg-Petersen-decoder/main/images/button.jpg'>
 
 If JavaScript is enabled, clicking this button will launch the decoder in a new 800×600 px window without toolbars or menus.
 
@@ -165,19 +165,19 @@ This will produce the following table:
 
 Note the use of `target="decoder"` would normally reuse a single named window. However, in a sanitized environment like Jupyter Notebook, each click opens a new window because Jupyter’s security model isolates browsing contexts. In contrast, when you save the same HTML locally (or serve it as a regular web page), clicks targeting the same window name correctly reuse that single window.
 
-See the following small [Jupyter Notebook](create_clickable_links.ipynb) to see the code in action.
+See the following small [Jupyter Notebook](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/create_clickable_links.ipynb) to see the code in action.
 
 # Tag validation against the MACULA GNT dataset
 
- - See notebook: [Check SP-Morphs in MACULA XML dataset against documentated tags](testing/SP-Morphs-used-in-MACULA.ipynb).
+ - See notebook: [Check SP-Morphs in MACULA XML dataset against documentated tags](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/testing/SP-Morphs-used-in-MACULA.ipynb).
 
 # License
 
 The original software and associated documentation are licensed under the
-[MIT License](LICENSE). MACULA-derived validation data in `testing/output/` and
+[MIT License](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/LICENSE). MACULA-derived validation data in `testing/output/` and
 data embedded in the validation notebook remain available under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the required
-MACULA attribution. See [NOTICE.md](NOTICE.md) for the exact scope, attribution,
+MACULA attribution. See [NOTICE.md](https://github.com/tonyjurg/Sandborg-Petersen-decoder/blob/main/NOTICE.md) for the exact scope, attribution,
 and historical-release information.
 
 # Responsible disclosure / AI-assisted development

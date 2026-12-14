@@ -13,12 +13,9 @@ SPEC.loader.exec_module(VALIDATOR)
 
 class ReleaseMetadataTests(unittest.TestCase):
     def test_current_citation_matches_current_version(self):
-        self.assertEqual(
-            VALIDATOR.validate_release(
-                ROOT / "CITATION.cff", tag="v1.2", today=date(2026, 8, 10)
-            ),
-            [],
-        )
+        citation = ROOT / "CITATION.cff"
+        version = VALIDATOR.read_citation_metadata(citation)["version"]
+        self.assertEqual(VALIDATOR.validate_release(citation, tag=version), [])
 
     def test_rejects_tag_mismatch(self):
         errors = VALIDATOR.validation_errors(
